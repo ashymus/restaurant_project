@@ -29,6 +29,7 @@ urlpatterns = [
     path('signupuser/', views.signupuser, name='signupuser'),
     path('logoutuser/', views.logoutuser, name='logoutuser'),
     path('findproduct/', views.findproduct, name='findproduct'),
+    path('aboutus/', views.aboutus, name='aboutus')
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

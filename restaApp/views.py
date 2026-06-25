@@ -84,3 +84,7 @@ def logoutuser(request):
     if request.method == "GET":
         logout(request)
         return redirect('home')
+    
+def aboutus(request):
+    return render(request, 'restaApp/aboutus.html')
+
