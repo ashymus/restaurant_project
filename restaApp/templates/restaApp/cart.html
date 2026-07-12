@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+    .card-card{
+    min-height: 250px; /* or height: 250px for a fixed height */
+}
+</style>
+</head>
+<body>
+    {% include "restaApp/nav_bar.html" %}
+
+<h2 class="alert alert-primary text-center">Your Cart</h2>
+
+{% for item in items %}
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="row align-items-center">
+      <div class="col-md-2 text-center">
+        <img src="{{ item.food.product_image.url }}"
+             class="img-fluid"
+             style="max-height:150px; object-fit:contain;"
+             alt="{{ item.food.product_name }}">
+      </div>
+
+      <div class="col-md-7">
+        <h5>{{ item.food.product_name }}</h5>
+        <p class="text-muted">
+          {{ item.food.product_description|truncatewords:15 }}
+        </p>
+<a href="{% url 'decrease' item.food.id %}"
+           class="btn btn-outline-secondary btn-sm">−</a>
+        <span class="mx-2">{{ item.qty }}</span>
+        <a href="{% url 'add' item.food.id %}"
+           class="btn btn-outline-secondary btn-sm">+</a>
+
+        <a href="{% url 'remove' item.food.id %}"
+           class="btn btn-link btn-sm text-danger">Remove</a>
+       
+      </div>
+
+      <div class="col-md-3 text-md-end mt-3 mt-md-0">
+        <h5>${{ item.food.price }}</h5>
+        <strong>Subtotal: ${{ item.subtotal }}</strong>
+      </div>
+    </div>
+  </div>
+</div>
+{% empty %}
+<p>Your cart is empty.</p>
+{% endfor %}
+
+<h3 class="text-end">Total: ${{ total }}</h3>
+<center><a href="{% url 'checkout' %}" class="btn btn-primary">Proceed to Checkout</a></center>
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</html>

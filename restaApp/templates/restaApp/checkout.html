@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+{% include "restaApp/nav_bar.html" %}
+
+<div class="container mt-4">
+    <h2 class="text-center">Checkout</h2>
+
+    <ul class="list-group mb-3">
+        {% for item in items %}
+        <li class="list-group-item d-flex justify-content-between">
+            <span>{{ item.food.product_name }} x {{ item.qty }}</span>
+            <span>${{ item.subtotal }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h4 class="text-end">Total: ${{ total }}</h4>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Select Payment Method</label>
+            <select name="payment_method" class="form-select" required>
+                <option value="cod" selected>Cash on Delivery</option>
+            </select>
+        </div>
+        <center><button type="submit" class="btn btn-success">Confirm Order</button></center>
+    </form>
+</div>
+</body>
+</html>

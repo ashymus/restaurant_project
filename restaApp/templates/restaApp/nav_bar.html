@@ -28,6 +28,9 @@
           <a class="nav-link" href="{% url 'contact'%}">Contact</a>
         </li>
       </ul>
+      <div class="px-2"><a href="{% url 'cart' %}" class="btn btn-warning">
+    Cart ({{ cart_count }})
+</a></div>
 
       {% if user.is_authenticated%}
       <p class="mt-2 px-2" style="color: white;">Welcome {{user.username}}</p>

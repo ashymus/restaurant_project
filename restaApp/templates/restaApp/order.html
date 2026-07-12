@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+{% include "restaApp/nav_bar.html" %}
+
+<div class="container mt-4">
+    <h2 class="text-center">My Orders</h2>
+    <ul class="list-group">
+        {% for order in orders %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <a href="{% url 'order_detail' order.pk %}">
+                Order #{{ order.id }} - {{ order.get_status_display }} - ${{ order.total }}
+            </a>
+        </li>
+        {% empty %}
+        <li class="list-group-item">No orders yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>

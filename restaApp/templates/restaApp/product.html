@@ -22,8 +22,15 @@
                 <img src="{{x.product_image.url}}" class="card-img-top img-fluid" alt="..." style= "height:200px;">
                 <div class="card-body">
                 <h5 class="card-title">{{x.product_name}}</h5>
-                <p class="card-text">{{x.product_description}}</p>
-                <a href="#" class="btn btn-primary"> {{x.product_category}},{{x.product_id}}</a>
+                <p class="card-text">{{x.product_description|truncatewords:15}}</p>
+                <p>${{ x.price }}</p>
+
+               <a href="{% url 'add' x.id %}" class="btn btn-success">
+
+                      Add to Cart
+
+               </a>
+                <!--<a href="#" class="btn btn-primary"> {{x.product_category}},{{x.product_id}}</a>-->
                </div>
                </div>
 

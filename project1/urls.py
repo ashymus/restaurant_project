@@ -29,7 +29,15 @@ urlpatterns = [
     path('signupuser/', views.signupuser, name='signupuser'),
     path('logoutuser/', views.logoutuser, name='logoutuser'),
     path('findproduct/', views.findproduct, name='findproduct'),
-    path('aboutus/', views.aboutus, name='aboutus')
+    path('aboutus/', views.aboutus, name='aboutus'),
+    path('cart/', views.cart_view, name='cart'),
+    path('add/<int:pk>/', views.add_to_cart, name='add'),
+    path('remove/<int:pk>/', views.remove_from_cart, name='remove'),
+    path('decrease/<int:pk>/', views.decrease_quantity, name='decrease'),
+    path('checkout/', views.checkout, name='checkout'),
+    path('orders/', views.order_list, name='order_list'),
+    path('orders/<int:pk>/', views.order_detail, name='order_detail'),
+    path('orders/<int:pk>/cancel/', views.cancel_order, name='cancel_order'),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

@@ -1,4 +1,4 @@
-from django.shortcuts import render, HttpResponse, redirect
+from django.shortcuts import render, HttpResponse, redirect,get_object_or_404
 from .models import Product, Contact_Query
 from django.core.paginator import Paginator
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
@@ -6,6 +6,11 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
+from .models import Product
+from .cart import Cart
+from .models import Order, OrderItem
+
+
 
 # Create your views here.
 def home(request):
@@ -88,3 +93,105 @@ def logoutuser(request):
 def aboutus(request):
     return render(request, 'restaApp/aboutus.html')
 
+
+#cart
+def add_to_cart(request, pk):
+
+    cart = Cart(request)
+
+    cart.add(pk)
+
+    return redirect("cart")
+
+
+def remove_from_cart(request, pk):
+
+    cart = Cart(request)
+
+    cart.remove(pk)
+
+    return redirect("cart")
+
+
+def decrease_quantity(request, pk):
+
+    cart = Cart(request)
+
+    cart.decrease(pk)
+
+    return redirect("cart")
+
+
+def cart_view(request):
+
+    cart = Cart(request)
+
+    items, total = cart.get_items()
+
+    return render(request, "restaApp/cart.html", {
+        "items": items,
+        "total": total
+    })
+
+
+
+@login_required(login_url='loginuser')
+def checkout(request):
+    cart = Cart(request)
+    items, total = cart.get_items()
+
+    if not items:
+        return redirect('cart')
+
+    if request.method == 'POST':
+        payment_method = request.POST.get('payment_method', 'cod')
+
+        order = Order.objects.create(
+            user=request.user,
+            payment_method=payment_method,
+            total=total,
+            status='pending'
+        )
+
+        for item in items:
+            OrderItem.objects.create(
+                order=order,
+                product=item['food'],
+                product_name=item['food'].product_name,
+                price=item['food'].price,
+                quantity=item['qty'],
+            )
+
+        # clear the cart
+        request.session['cart'] = {}
+        request.session.modified = True
+
+        return redirect('order_detail', pk=order.pk)
+
+    return render(request, 'restaApp/checkout.html', {
+        'items': items,
+        'total': total,
+    })
+
+
+@login_required(login_url='loginuser')
+def order_list(request):
+    orders = Order.objects.filter(user=request.user).order_by('-created_at')
+    return render(request, 'restaApp/order.html', {'orders': orders})
+
+
+@login_required(login_url='loginuser')
+def order_detail(request, pk):
+    order = get_object_or_404(Order, pk=pk, user=request.user)
+    return render(request, 'restaApp/order_detail.html', {'order': order})
+
+
+@login_required(login_url='loginuser')
+def cancel_order(request, pk):
+    order = get_object_or_404(Order, pk=pk, user=request.user)
+
+    if order.status == 'pending':
+        order.status = 'cancelled'
+        order.save()
+
+    return redirect('order_detail', pk=order.pk)
